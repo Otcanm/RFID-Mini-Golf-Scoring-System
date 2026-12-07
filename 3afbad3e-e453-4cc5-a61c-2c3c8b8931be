@@ -1,0 +1,21 @@
+\# Setting Up the Python Virtual Environment Follow these steps on each
+Raspberry Pi scoring terminal. \## 1. Open Terminal Open a Terminal
+window on the Raspberry Pi. \## 2. Create the virtual environment Run
+this command once on the Pi: \`\`\` bash python3 -m venv
+--system-site-packages ~/golf-env \`\`\` This creates a virtual
+environment named \`golf-env\` in your home folder. \## 3. Activate the
+virtual environment Run: \`\`\` bash source ~/golf-env/bin/activate
+\`\`\` When it is active, you should see \`(golf-env)\` at the start of
+the terminal prompt. \## 4. Install the required Python packages With
+the virtual environment active, run these commands: \`\`\` bash python
+-m pip install mfrc522 RPLCD python -m pip uninstall -y rpi-lgpio python
+-m pip install --no-cache-dir rpi-lgpio==0.6 \`\`\` The specific
+\`rpi-lgpio\` version is used for Raspberry Pi 5 GPIO compatibility. \##
+5. Check the installation Run: \`\`\` bash python --version python -m
+pip show rpi-lgpio \`\`\` Check that \`rpi-lgpio\` reports version
+\`0.6\`. \## 6. Activate the environment whenever you use the scoring
+program You only need to create the virtual environment once. However,
+you must activate it again whenever you open a new Terminal session. For
+example: \`\`\` bash source ~/golf-env/bin/activate cd ~/golf\_scoring
+python fuov.py \`\`\` This activates the environment, moves into the
+scoring program's folder, and starts the program.
